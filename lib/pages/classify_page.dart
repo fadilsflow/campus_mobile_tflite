@@ -4,8 +4,6 @@ import 'package:image_picker/image_picker.dart';
 import '../services/classifier_service.dart';
 
 class ClassifyPage extends StatefulWidget {
-  const ClassifyPage({super.key});
-
   @override
   State<ClassifyPage> createState() => _ClassifyPageState();
 }
@@ -69,7 +67,7 @@ class _ClassifyPageState extends State<ClassifyPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: Text('23090118 - Wahyu Akhmad Fadillah')),
+      appBar: AppBar(title: Text('Image Classifier')),
       body: _modelLoading
           ? Center(
               child: Column(
@@ -83,63 +81,97 @@ class _ClassifyPageState extends State<ClassifyPage> {
             )
           : SingleChildScrollView(
               padding: EdgeInsets.all(20),
-              child: Column(children: [
-                if (_errorMessage != null)
-                  Card(
-                    color: Colors.red.shade50,
-                    child: Padding(
-                      padding: EdgeInsets.all(16),
-                      child: Row(children: [
-                        Icon(Icons.error_outline, color: Colors.red),
-                        SizedBox(width: 12),
-                        Expanded(child: Text(_errorMessage!,
-                            style: TextStyle(color: Colors.red.shade800))),
-                      ]),
+              child: Column(
+                children: [
+                  if (_errorMessage != null)
+                    Card(
+                      color: Colors.red.shade50,
+                      child: Padding(
+                        padding: EdgeInsets.all(16),
+                        child: Row(
+                          children: [
+                            Icon(Icons.error_outline, color: Colors.red),
+                            SizedBox(width: 12),
+                            Expanded(
+                              child: Text(
+                                _errorMessage!,
+                                style: TextStyle(color: Colors.red.shade800),
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
                     ),
+                  if (_selectedImage != null) ...[
+                    SizedBox(height: 16),
+                    ClipRRect(
+                      borderRadius: BorderRadius.circular(16),
+                      child: Image.file(
+                        _selectedImage!,
+                        height: 250,
+                        fit: BoxFit.cover,
+                      ),
+                    ),
+                  ],
+                  SizedBox(height: 20),
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      ElevatedButton.icon(
+                        onPressed: _isLoading
+                            ? null
+                            : () => _pickAndClassify(ImageSource.camera),
+                        icon: Icon(Icons.camera_alt),
+                        label: Text('Kamera'),
+                      ),
+                      SizedBox(width: 12),
+                      OutlinedButton.icon(
+                        onPressed: _isLoading
+                            ? null
+                            : () => _pickAndClassify(ImageSource.gallery),
+                        icon: Icon(Icons.photo_library),
+                        label: Text('Galeri'),
+                      ),
+                    ],
                   ),
-                if (_selectedImage != null) ...[
-                  SizedBox(height: 16),
-                  ClipRRect(
-                    borderRadius: BorderRadius.circular(16),
-                    child: Image.file(_selectedImage!,
-                        height: 250, fit: BoxFit.cover)),
+                  SizedBox(height: 24),
+                  if (_isLoading)
+                    Column(
+                      children: [
+                        CircularProgressIndicator(),
+                        SizedBox(height: 8),
+                        Text('Mengklasifikasi gambar...'),
+                      ],
+                    ),
+                  if (_results != null)
+                    ..._results!.entries.map(
+                      (e) => Padding(
+                        padding: EdgeInsets.symmetric(vertical: 4),
+                        child: Row(
+                          children: [
+                            Expanded(
+                              flex: 3,
+                              child: Text(
+                                e.key,
+                                style: TextStyle(fontWeight: FontWeight.w600),
+                              ),
+                            ),
+                            Expanded(
+                              flex: 7,
+                              child: LinearProgressIndicator(
+                                value: e.value,
+                                minHeight: 12,
+                                borderRadius: BorderRadius.circular(6),
+                              ),
+                            ),
+                            SizedBox(width: 8),
+                            Text('${(e.value * 100).toStringAsFixed(1)}%'),
+                          ],
+                        ),
+                      ),
+                    ),
                 ],
-                SizedBox(height: 20),
-                Row(mainAxisAlignment: MainAxisAlignment.center, children: [
-                  ElevatedButton.icon(
-                    onPressed: _isLoading
-                        ? null
-                        : () => _pickAndClassify(ImageSource.camera),
-                    icon: Icon(Icons.camera_alt),
-                    label: Text('Kamera')),
-                  SizedBox(width: 12),
-                  OutlinedButton.icon(
-                    onPressed: _isLoading
-                        ? null
-                        : () => _pickAndClassify(ImageSource.gallery),
-                    icon: Icon(Icons.photo_library),
-                    label: Text('Galeri')),
-                ]),
-                SizedBox(height: 24),
-                if (_isLoading)
-                  Column(children: [
-                    CircularProgressIndicator(),
-                    SizedBox(height: 8),
-                    Text('Mengklasifikasi gambar...'),
-                  ]),
-                if (_results != null)
-                  ..._results!.entries.map((e) => Padding(
-                    padding: EdgeInsets.symmetric(vertical: 4),
-                    child: Row(children: [
-                      Expanded(flex: 3, child: Text(e.key,
-                          style: TextStyle(fontWeight: FontWeight.w600))),
-                      Expanded(flex: 7, child: LinearProgressIndicator(
-                          value: e.value, minHeight: 12,
-                          borderRadius: BorderRadius.circular(6))),
-                      SizedBox(width: 8),
-                      Text('${(e.value * 100).toStringAsFixed(1)}%'),
-                    ]))),
-              ]),
+              ),
             ),
     );
   }
