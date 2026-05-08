@@ -121,7 +121,7 @@ class _RealtimeState extends State<RealtimePage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: Text('Klasifikasi Real-Time')),
+      appBar: AppBar(title: Text('23090118 - Wahyu Akhmad Fadillah')),
       body: _modelLoading
           ? Center(
               child: Column(

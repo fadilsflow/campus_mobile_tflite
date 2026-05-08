@@ -107,7 +107,7 @@ class _BenchmarkPageState extends State<BenchmarkPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: Text('Benchmark Performa')),
+      appBar: AppBar(title: Text('23090118 - Wahyu Akhmad Fadillah')),
       body: _modelLoading
           ? Center(
               child: Column(

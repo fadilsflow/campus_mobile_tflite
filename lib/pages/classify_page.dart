@@ -69,7 +69,7 @@ class _ClassifyPageState extends State<ClassifyPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: Text('Image Classifier')),
+      appBar: AppBar(title: Text('23090118 - Wahyu Akhmad Fadillah')),
       body: _modelLoading
           ? Center(
               child: Column(

@@ -27,7 +27,7 @@ class HomePage extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: Text('TFLite Classifier'),
+        title: Text('23090118 - Wahyu Akhmad Fadillah'),
         centerTitle: true,
       ),
       body: Padding(
